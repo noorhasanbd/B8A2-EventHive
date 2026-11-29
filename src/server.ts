@@ -8,6 +8,6 @@ initDb()
     app.listen(config.port, () => console.log(`Running on http://localhost:${config.port}`));
   })
   .catch((err) => {
-    console.error("DB connection failed:", err.message);
+    console.error("DB connection failed:", err);
     process.exit(1);
   });
