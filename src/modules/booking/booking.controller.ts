@@ -19,3 +19,25 @@ export const createBooking = async (req: Request, res: Response) => {
   const booking = await bookingService.createBooking(req.user!.id, event_id, tickets_booked);
     res.status(201).json({ message: "Booking created successfully", booking });
 };
+export const getUserBookings = async (req: Request, res: Response) => {
+  const bookings = await bookingService.getUserBookings(req.user!.id);
+
+  res.status(200).json({
+    success: true,
+    message: "Bookings retrieved successfully",
+    data: bookings,
+  });
+};
+
+export const cancelBooking = async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) throw new AppError(400, "Invalid booking id");
+
+  const booking = await bookingService.cancelBooking(id, req.user!.id);
+
+  res.status(200).json({
+    success: true,
+    message: "Booking cancelled successfully",
+    data: booking,
+  });
+};
